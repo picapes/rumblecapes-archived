@@ -2270,41 +2270,32 @@ a:hover.back-to-top {
 	}
 }
 
-/* Scrollbar */
-html {
-	scrollbar-color: #555 #191919;
-	scrollbar-width: thin;
-}
-
-::-webkit-scrollbar {
-	width: 8px;
-	height: 8px;
-}
-
-::-webkit-scrollbar-track {
-	background: #191919;
-}
-
-::-webkit-scrollbar-thumb {
-	border-radius: 8px;
-	background: #555;
-}
-
-::-webkit-scrollbar-thumb:hover {
-	background: #777;
-}
-
-/* Hide scrollbars on mobile while keeping scrolling enabled. */
+/* Hide header social icons on mobile. */
 @media (max-width: 767.98px) {
-	/* Hide header social icons and scrollbars on mobile. */
 	.navbar-custom .social-icons {
 		display: none !important;
 	}
+}
+
+/* Hide every scrollbar on mobile without disabling scrolling. */
+@media (max-width: 767.98px) {
+	html,
+	body,
 	* {
-		scrollbar-width: none;
-		-ms-overflow-style: none;
+		scrollbar-width: none !important;
+		-ms-overflow-style: none !important;
 	}
-	*::-webkit-scrollbar {
-		display: none;
+
+	html::-webkit-scrollbar,
+	body::-webkit-scrollbar,
+	*::-webkit-scrollbar,
+	*::-webkit-scrollbar-button,
+	*::-webkit-scrollbar-thumb,
+	*::-webkit-scrollbar-track,
+	*::-webkit-scrollbar-corner {
+		display: none !important;
+		width: 0 !important;
+		height: 0 !important;
+		background: transparent !important;
 	}
 }
