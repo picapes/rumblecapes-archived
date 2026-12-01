@@ -2293,3 +2293,18 @@ html {
 ::-webkit-scrollbar-thumb:hover {
 	background: #777;
 }
+
+/* Hide scrollbars on mobile while keeping scrolling enabled. */
+@media (max-width: 767.98px) {
+	/* Hide header social icons and scrollbars on mobile. */
+	.navbar-custom .social-icons {
+		display: none !important;
+	}
+	* {
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
+	*::-webkit-scrollbar {
+		display: none;
+	}
+}
